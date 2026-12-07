@@ -46,11 +46,11 @@ const notes = {
   method: [
     {
       term: 'LSkip',
-      gloss: 'Layer-wise Skipping: caches deep-layer features so gradients traverse fewer layers, reducing the flow’s length.',
+      gloss: 'Layer-wise Skipping: caches the first ω shallow layers and trains the remaining N − ω layers, reducing the flow’s length.',
     },
     {
       term: 'CSkip',
-      gloss: 'Classwise Skipping: filters unimportant class tokens through a lightweight cache, reducing the flow’s width.',
+      gloss: 'Classwise Skipping: keeps the top rM class tokens per image and samples the rest with exponential decay, reducing the flow’s width.',
     },
     {
       term: 'Adapter-free',
@@ -69,6 +69,24 @@ const notes = {
     {
       term: 'Few-shot',
       gloss: '1, 2, 4, 8 and 16 labelled examples per class across the 11 datasets.',
+    },
+  ],
+  analysis: [
+    {
+      term: 'LSkip ablation',
+      gloss: 'With only LSkip, new-task accuracy rises from 74.26 to 77.30 while time and memory fall sharply.',
+    },
+    {
+      term: 'CSkip ablation',
+      gloss: 'With only CSkip, the cost falls further, but the accuracy gain is smaller; both together give the best H.',
+    },
+    {
+      term: 'ω / r / λ',
+      gloss: 'The three defaults: 6 skipped shallow layers, 0.5 class-token sampling ratio, and 0.3 exponential decay.',
+    },
+    {
+      term: 'Scope',
+      gloss: 'The paper reports 11 image-classification datasets with CLIP ViT-B/16; other tasks and backbones are not evaluated.',
     },
   ],
   citation: [

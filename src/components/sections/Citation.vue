@@ -42,7 +42,7 @@ const copy = async () => {
 <template>
   <section id="citation" class="sec">
     <SectionHead
-      index="05"
+      index="06"
       kicker="Citation"
       title="BibTeX"
       lede="If Skip Tuning is useful in your work, please cite the CVPR 2025 paper."
