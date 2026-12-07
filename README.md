@@ -1,186 +1,128 @@
-# Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves
+<h1 align="center">Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves</h1>
+<p align="center"><strong>CVPR 2025</strong> · Parameter-free adaptation for VLMs</p>
 
-Offical implementation of the paper [Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves](https://arxiv.org/abs/2412.11509).
+<p align="center">
+  <a href="https://koorye.github.io/SkipTuning/">Project page</a> ·
+  <a href="https://arxiv.org/abs/2412.11509">arXiv</a> ·
+  <a href="https://arxiv.org/pdf/2412.11509">PDF</a> ·
+  <a href="https://github.com/Koorye/SkipTuning">Code</a>
+</p>
 
-----
+<p align="center"><strong>First author &amp; lead developer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> · <a href="mailto:shihan.wu.koorye@outlook.com">shihan.wu.koorye@outlook.com</a></p>
 
-# News
+**TL;DR:** Skip Tuning reaches **85.04 / 77.53 / 81.11** (Base / New / H) at **239 s / 404 M**, without adding context vectors or adapter modules.
 
-- (Feb. 27, 2025) Our paper is accepted by CVPR 2025!
-- (Nov. 15, 2024) Training and evaluation codes for SkipTuning are released.
+## News
 
-----
+- **Feb 27, 2025** — Skip Tuning is accepted to **CVPR 2025**.
+- **Nov 15, 2024** — Training and evaluation code released.
 
-# Highlights
+## Overview
 
-> **Abstract** Prompt tuning (PT) has long been recognized as an effective and efficient paradigm for transferring large pre-trained vision-language models (VLMs) to downstream tasks by learning a tiny set of context vectors. Nevertheless, in this work, we reveal that freezing the parameters of VLMs during learning the context vectors neither facilitates the transferability of pre-trained knowledge nor improves the memory and time efficiency significantly. Upon further investigation, we find that reducing both the length and width of the feature-gradient propagation flows of the full fine-tuning (FT) baseline is key to achieving effective and efficient knowledge transfer. Motivated by this, we propose Skip Tuning, a novel paradigm for adapting VLMs to downstream tasks. Unlike existing PT or adapter-based methods, Skip Tuning applies Layer-wise Skipping (LSkip) and Class-wise Skipping (CSkip) upon the FT baseline without introducing extra context vectors or adapter modules. Extensive experiments across a wide spectrum of benchmarks demonstrate the superior effectiveness and efficiency of our Skip Tuning over both PT and adapter-based methods.
+Prompt tuning saves parameters but not much compute: freezing the VLM still runs the full network and every class token through the image-text matching loss. **Skip Tuning** instead reduces both dimensions of the feature-gradient propagation flow (FGPF):
 
-![Framework](examples/framework.png)
+- **Layer-wise Skipping (LSkip)** removes shallow layers from training.
+- **Classwise Skipping (CSkip)** removes most class tokens from each image's loss.
 
-----
+It keeps the full-fine-tuning objective and adds no context vectors or adapters.
 
-# Main Contributions
+<p align="center">
+  <img src="examples/framework.png" alt="Overview of Skip Tuning" width="92%" />
+</p>
 
-> 1. We reveal that reducing both the width and length of the feature-gradient propagation flows (FGPFs) of the full fine-tuning (FT) baseline is key to establishing effective and efficient knowledge transfer.
-> 
-> 2. We devise Skip Tuning, an effective and efficient method for transferring VLMs to downstream tasks without relying on extra context vectors or adapter modules.
-> 
-> 3. We evaluate our method on a wide spectrum of benchmarks, demonstrating the superiority of Skip Tuning over both prompt tuning and adapter-based approaches.
+### How it works
 
-----
+1. **LSkip.** Use Feature Sensitivity (FS) to identify shallow layers, cache the first `ω = 6`, and train only the remaining `N − ω` layers.
+2. **CSkip.** Use Gradient Dependence (GD) to rank class tokens, keep the top `rM = 0.5M`, and sample the rest with an exponential decay `λ = 0.3`.
+3. **Full FT.** Backprop only through the remaining layers and sampled classes. No new parameters; inference is standard CLIP.
 
-# Efficiency and Effectiveness
+## Results
 
-Our Skip Tuning achieves the best time, memory efficiency and performance in different tasks.
+Skip Tuning consistently improves both accuracy and cost over prompt tuning and adapter-based methods.
 
-<div align="center">
-    <img src="examples/performances.png" width=50% />
-</div>
+### Overall
 
-**Base-to-New Generalization**
+<p align="center">
+  <img src="examples/performances.png" alt="Skip Tuning time, memory and accuracy" width="62%" />
+</p>
 
-![Base-to-New Generalization](examples/base_to_new.png)
+- **×15** time and **×6.4** memory efficiency over the state-of-the-art PT method, with **+1.04 ACC**.
+- Against LoRA: **×3.8** time and **×3.9** memory efficiency with **+3.59 H**.
 
-**Cross-Dataset Generalization**
+### Base-to-new
 
-![Cross-Dataset Generalization](examples/cross_dataset.png)
+<p align="center">
+  <img src="examples/base_to_new.png" alt="Base-to-new generalization results" width="92%" />
+</p>
 
-**Domain Generalization**
+Skip Tuning reaches **81.11 H**, +1.14 over PromptSRC, while running **×7.2** faster and using **×5.1** less memory.
 
-![Domain Generalization](examples/domain_generalization.png)
+### Cross-dataset and domain generalization
 
-**Few-shot Learning**
+<p align="center">
+  <img src="examples/cross_dataset.png" alt="Cross-dataset generalization results" width="92%" />
+</p>
 
-![Few-shot Learning](examples/few_shot.png)
+On ImageNet → 10 datasets, it is **×44** faster and **×21.5** more memory efficient than PromptSRC, with **+1.5** source and **+1.19** target accuracy.
 
-----
+<p align="center">
+  <img src="examples/domain_generalization.png" alt="Domain generalization results" width="92%" />
+</p>
 
-# Installation
+On the four ImageNet variants, it gains **+0.55** target accuracy while keeping the same **×44 / ×21.5** cost advantage.
 
-This codebase is tested on Ubuntu 20.04.2 LTS with python 3.8. Follow the below steps to create environment and install dependencies.
+### Few-shot
 
-Setup conda environment (recommended).
+<p align="center">
+  <img src="examples/few_shot.png" alt="Few-shot learning results" width="92%" />
+</p>
 
-**Create a conda environment**
+The advantage holds at 1, 2, 4, 8 and 16 shots, with no separate hyperparameter tuning per shot.
 
-```
+## Quick start
+
+```bash
+git clone https://github.com/Koorye/SkipTuning.git
+cd SkipTuning
+
 conda create -y -n skip python=3.8
 conda activate skip
-```
 
-**Install torch (requires version >= 1.8.1) and torchvision**
+pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 \
+  -f https://download.pytorch.org/whl/torch_stable.html
 
-```
-pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
-```
-
-**Install dassl**
-
-```
 git clone https://github.com/KaiyangZhou/Dassl.pytorch.git
-cd Dassl.pytorch/
+cd Dassl.pytorch
 pip install -r requirements.txt
 python setup.py develop
-```
-
-**Install SkipTuning**
-
-```
 cd ..
-
-git clone https://github.com/Koorye/SkipTuning.git
-cd SkipTuning/
 
 pip install -r requirements.txt
 pip install setuptools==59.5.0
 ```
 
-----
+Prepare the datasets with [DATASETS.md](datasets/DATASETS.md), set the paths in `configs.py`, and add tasks to `config.py`. Then run:
 
-# Data preparation
-
-Please follow the instructions at [DATASETS.md](datasets/DATASETS.md) to prepare all datasets.
-
-----
-
-# Training and Evaluation
-
-We provide parallel running script `parallel_runner.py` for each prompting variant including CoOp, CoCoOp, ProGrad, KgCoOp, MaPLe, PromptSRC, TCP, DePT and CoPrompt, and adapter-based variant CLIP-adapter. 
-
-**Configure the paths in `configs.py`**
-
-```python
-base = dict(
-    # dataset configs
-    data = dict(
-        root='your/data/root/here',
-        ...
-    ),
-
-    # mail configs
-    mail = dict(
-        username='your@mail.com',
-        password='your_mail_password_here',
-        host='your.host.com',
-        to='your@mail.com',
-    ),
-
-    # output configs
-    output = dict(
-        root='your/output/dir',
-        result='your/result/acc/dir',
-        cost='your/result/cost/dir',
-        remove_dirs=['dirs removed before running'],
-    ),
+```bash
+python parallel_runner.py
 ```
 
-**Configure tasks in `config.py`**
+The runner supports CoOp, CoCoOp, ProGrad, KgCoOp, MaPLe, PromptSRC, TCP, DePT, CoPrompt, CLIP-adapter and Skip Tuning.
 
-```python
-pipeline = [
-    # pipelines will be run in parallel
-    # Pipeline 1
-    dict(
-        # GPUs for this pipeline
-        gpu_ids=[0, 1, 2], 
-        # tasks in this pipeline will be run sequentially
-        tasks=[
-            'coop',
-            'ft_clip',
-            'skip_tuning',
-        ]
-    ),
-    # Pipeline 2
-    dict(
-        gpu_ids=[3, 4, 5],
-        tasks=[
-            'skip_tuning',
-        ]
-    )
-]
-```
+## Citation
 
-After running, the output will be in `your/output/dir`, results including accuracy and cost will be in `your/result/acc/dir` and `your/result/cost/dir`, a summary will be sent to `your@mail.com`.
-
-If you want to add your own models, you'll need to write your models in the `trainers/` directory and register them in dassl, then configure the settings in the `configs/` directory and `configs.py` file. Then you can run `python parallel_runner.py` to run our own model.
-
-----
-
-# Acknowledgements
-
-Our code is based on [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch) and [DePT](https://github.com/Koorye/DePT) repositories. We thank the authors for releasing their code. If you use our model and code, please consider citing these works as well.
-
----
-
-# Citation
-
-If you find this work helpful, please consider citing:
-
-```
-@article{wu2024skip,
-  title={Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves},
-  author={Wu, Shihan and Zhang, Ji and Zeng, Pengpeng and Gao, Lianli and Song, Jingkuan and Shen, Heng Tao},
-  journal={arXiv preprint arXiv:2412.11509},
-  year={2024}
+```bibtex
+@inproceedings{wu2025skiptuning,
+  title     = {Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves},
+  author    = {Wu, Shihan and Zhang, Ji and Zeng, Pengpeng
+               and Gao, Lianli and Song, Jingkuan and Shen, Heng Tao},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2025}
 }
 ```
+
+Project by [Shihan Wu](https://koorye.github.io/home/), the first author of this work. He led the motivation, method, experiments, and all figures.
+
+## Acknowledgements
+
+Our code is based on [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch) and [DePT](https://github.com/Koorye/DePT). We thank the authors for releasing their code.
