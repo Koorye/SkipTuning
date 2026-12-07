@@ -1,28 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- The loading of KaTeX is deferred to speed up page rendering -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+    <!-- Primary -->
+    <title>Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves — CVPR 2025</title>
+    <meta
+      name="description"
+      content="Skip Tuning adapts pre-trained vision-language models by shortening and narrowing the feature-gradient propagation flow with Layer-wise Skipping and Classwise Skipping — up to ×15 faster and ×6.4 more memory-efficient than prompt tuning, with +1.04% classification accuracy. CVPR 2025."
+    />
+    <meta
+      name="keywords"
+      content="Skip Tuning, prompt tuning, parameter-efficient transfer learning, vision-language models, CLIP, Layer-wise Skipping, LSkip, Classwise Skipping, CSkip, feature-gradient propagation flow, base-to-new generalization, CVPR 2025"
+    />
+    <meta
+      name="author"
+      content="Shihan Wu, Ji Zhang, Pengpeng Zeng, Lianli Gao, Jingkuan Song, Heng Tao Shen"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://koorye.github.io/SkipTuning/" />
+    <link rel="alternate" hreflang="en" href="https://koorye.github.io/SkipTuning/" />
+    <link rel="alternate" type="application/pdf" href="https://arxiv.org/pdf/2412.11509" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
 
-    <!-- To automatically render math in text elements, include the auto-render extension: -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
-    
-    <!-- 注意：animate.css 保持关闭。v-animate-onscroll 的类名依赖此样式，一旦启用，
-         CDN 加载失败会导致所有带动画的区块停留在透明状态（内容不可见）。 -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.5.2/animate.min.css"> -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Skip Tuning · CVPR 2025" />
+    <meta
+      property="og:title"
+      content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves"
+    />
+    <meta
+      property="og:description"
+      content="Two structure-level skips — LSkip and CSkip — make a pre-trained VLM its own efficient adapter: up to ×15 faster and ×6.4 more memory-efficient than prompt tuning. CVPR 2025."
+    />
+    <meta property="og:url" content="https://koorye.github.io/SkipTuning/" />
+    <meta property="og:image" content="https://koorye.github.io/SkipTuning/og-cover.jpg" />
+    <meta property="og:image:secure_url" content="https://koorye.github.io/SkipTuning/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves — CVPR 2025"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2025-06-11T00:00:00+00:00" />
+    <meta property="article:author" content="Shihan Wu" />
+    <meta property="article:author" content="Ji Zhang" />
+    <meta property="article:author" content="Pengpeng Zeng" />
+    <meta property="article:author" content="Lianli Gao" />
+    <meta property="article:author" content="Jingkuan Song" />
+    <meta property="article:author" content="Heng Tao Shen" />
+    <meta property="article:tag" content="Parameter-efficient transfer learning" />
+    <meta property="article:tag" content="Vision-language models" />
+    <meta property="article:tag" content="Prompt tuning" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Inter:wght@400;500;600;700&family=Noto+Sans&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-    <meta name="keywords" content="Skip Tuning, Prompt Tuning, Parameter-Efficient, Vision-Language Models">
-    <meta name="description" content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves</title>
-    <script type="module" crossorigin src="/SkipTuning/assets/index-96977c29.js"></script>
-    <link rel="stylesheet" href="/SkipTuning/assets/index-1df8315f.css">
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves"
+    />
+    <meta
+      name="twitter:description"
+      content="Two structure-level skips — LSkip and CSkip — make a pre-trained VLM its own efficient adapter: up to ×15 faster and ×6.4 more memory-efficient than prompt tuning. CVPR 2025."
+    />
+    <meta name="twitter:image" content="https://koorye.github.io/SkipTuning/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves — CVPR 2025"
+    />
+
+    <!-- Highwire / Google Scholar -->
+    <meta
+      name="citation_title"
+      content="Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves"
+    />
+    <meta name="citation_author" content="Wu, Shihan" />
+    <meta name="citation_author" content="Zhang, Ji" />
+    <meta name="citation_author" content="Zeng, Pengpeng" />
+    <meta name="citation_author" content="Gao, Lianli" />
+    <meta name="citation_author" content="Song, Jingkuan" />
+    <meta name="citation_author" content="Shen, Heng Tao" />
+    <meta name="citation_publication_date" content="2025/06/11" />
+    <meta
+      name="citation_conference_title"
+      content="IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    />
+    <meta name="citation_firstpage" content="14723" />
+    <meta name="citation_lastpage" content="14732" />
+    <meta name="citation_arxiv_id" content="2412.11509" />
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2412.11509" />
+    <meta
+      name="citation_keywords"
+      content="Skip Tuning; prompt tuning; parameter-efficient transfer learning; vision-language models; CVPR 2025"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "@id": "https://koorye.github.io/SkipTuning/#paper",
+        "headline": "Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves",
+        "name": "Skip Tuning: Pre-trained Vision-Language Models are Effective and Efficient Adapters Themselves",
+        "description": "Skip Tuning adapts pre-trained vision-language models by shortening and narrowing the feature-gradient propagation flow with Layer-wise Skipping and Classwise Skipping, without extra context vectors or adapter modules.",
+        "abstract": "Prompt tuning freezes the parameters of vision-language models while learning a tiny set of context vectors. We show that freezing neither facilitates the transferability of pre-trained knowledge nor improves memory and time efficiency significantly; reducing both the length and width of the feature-gradient propagation flows of the full-finetuning baseline is key. Skip Tuning applies Layer-wise Skipping (LSkip) and Classwise Skipping (CSkip) upon that baseline without introducing extra context vectors or adapter modules, and outperforms both prompt tuning and adapter-based methods across a wide spectrum of benchmarks.",
+        "url": "https://koorye.github.io/SkipTuning/",
+        "mainEntityOfPage": "https://koorye.github.io/SkipTuning/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://koorye.github.io/SkipTuning/og-cover.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "datePublished": "2025-06-11",
+        "inLanguage": "en",
+        "identifier": "arXiv:2412.11509",
+        "author": [
+          { "@type": "Person", "name": "Shihan Wu" },
+          { "@type": "Person", "name": "Ji Zhang" },
+          { "@type": "Person", "name": "Pengpeng Zeng" },
+          { "@type": "Person", "name": "Lianli Gao" },
+          { "@type": "Person", "name": "Jingkuan Song" },
+          { "@type": "Person", "name": "Heng Tao Shen" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+        },
+        "isPartOf": {
+          "@type": "PublicationIssue",
+          "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025)"
+        },
+        "about": [
+          "Parameter-efficient transfer learning",
+          "Vision-language models",
+          "Prompt tuning",
+          "Feature-gradient propagation flow"
+        ],
+        "keywords": [
+          "Skip Tuning",
+          "prompt tuning",
+          "parameter-efficient transfer learning",
+          "vision-language models",
+          "Layer-wise Skipping",
+          "Classwise Skipping",
+          "CVPR 2025"
+        ],
+        "sameAs": [
+          "https://arxiv.org/abs/2412.11509",
+          "https://github.com/Koorye/SkipTuning"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/SkipTuning/assets/index-ffb7124a.js"></script>
+    <link rel="stylesheet" href="/SkipTuning/assets/index-ea8ab1ff.css">
   </head>
   <body>
     <div id="app"></div>
