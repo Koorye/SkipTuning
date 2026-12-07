@@ -35,6 +35,24 @@ const base = import.meta.env.BASE_URL
           <div class="prose lead__text">
             <experiment />
           </div>
+
+          <div class="prose lead__extra">
+            <p>
+              <strong>Four settings, one direction.</strong> The four rows separate base-to-new,
+              cross-dataset, domain and few-shot evaluation. In each one, Skip Tuning sits at lower
+              time and memory and higher accuracy than the prompt-tuning baseline.
+            </p>
+            <p>
+              <strong>Beyond prompt tuning.</strong> Against LoRA it is ×3.8 time and ×3.9 memory
+              efficient with a +3.59 H gain; against the efficiency-optimized adapter variants the
+              advantage is smaller but still present (see Analysis).
+            </p>
+            <div class="lead__stats">
+              <div><b>1002 → 239 s</b><span>training time</span></div>
+              <div><b>1846 → 404 M</b><span>memory</span></div>
+              <div><b>79.27 → 81.11</b><span>H accuracy</span></div>
+            </div>
+          </div>
         </figcaption>
       </figure>
     </div>
@@ -142,6 +160,45 @@ const base = import.meta.env.BASE_URL
    size rather than shrinking it into the micro caption style. */
 .lead__text :deep(p) {
   margin-bottom: 0;
+}
+
+.lead__extra {
+  margin-top: 0.8rem;
+}
+
+.lead__extra p {
+  margin-bottom: 0.8em;
+}
+
+.lead__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.lead__stats b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--ff-display);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.lead__stats span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-mute);
+  font-family: var(--ff-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .exp__copy {

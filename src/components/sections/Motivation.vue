@@ -65,6 +65,10 @@ const base = import.meta.env.BASE_URL
 }
 
 .split__text :deep(p) {
+  margin-bottom: 0.95em;
+}
+
+.split__text :deep(p:last-child) {
   margin-bottom: 0;
 }
 

@@ -1,3 +1,13 @@
 **Is freezing VLMs really efficient?**
 Although prompt tuning significantly reduces learnable parameters (using 1/51200 of full finetuning),
 it reduces only **6.3% memory usage** and **15.8% time cost**, while classification accuracy drops by **3.49%** (base) and **4.49%** (new).
+Parameter efficiency is not compute efficiency: the frozen encoders still run the full network, and every class token still enters the image-text matching loss.
+
+**Where the cost comes from.**
+The compute and memory cost is dominated by the feature-gradient propagation flows (FGPFs): every training image and every class token must traverse all N layers of CLIP's vision and text encoders.
+
+**Layer signal is concentrated.**
+Feature Sensitivity (FS) measures how much a layer's feature moves after fine-tuning. On Caltech101 and Food101 it is close to zero in most shallow layers and rises sharply only near the end of each encoder — the first ω layers contribute little to adaptation.
+
+**Class signal is concentrated.**
+Gradient Dependence (GD) measures how much a class token changes the gradient when it is removed. For most images only a small number of class tokens carry task-specific signal, while the majority add little beyond cost.
