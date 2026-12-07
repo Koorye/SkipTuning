@@ -1,82 +1,135 @@
 <script setup>
-import experiment from '../mds/experiment.mdx';
-import experiment2 from '../mds/experiment2.mdx';
-import experiment3 from '../mds/experiment3.mdx';
+import experiment from '../mds/experiment.mdx'
+import experiment2 from '../mds/experiment2.mdx'
+import experiment3 from '../mds/experiment3.mdx'
+import SectionHead from '../SectionHead.vue'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div id="experiments" v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <h1 class="title">Experiment</h1>
-            <div class="caption-box">
-                <el-image src="./exp1.png" class="caption-img" fit="cover" />
-                <experiment class="caption-text" />
-            </div>
-            <el-image src="./exp2.png" class="figure-img" fit="cover" />
-            <experiment2 class="figure-text" />
-            <el-image src="./exp3.png" class="figure-img" fit="cover" />
-            <experiment3 class="figure-text" />
-        </el-col>
-    </el-row>
+  <section id="experiments" class="sec">
+    <SectionHead
+      index="05"
+      kicker="Experiments"
+      title="What the numbers say"
+      lede="Across four benchmark settings and eleven datasets, Skip Tuning is more accurate than prompt tuning and adapter-based methods — at a fraction of the time and memory."
+    />
 
-  </div>
+    <div class="exp exp--lead">
+      <div class="subhead">
+        <h3>Main results</h3>
+        <p class="subhead__meta">4 benchmark settings</p>
+      </div>
+
+      <figure class="fig lead">
+        <div class="lead__fig">
+          <div class="fig__frame">
+            <img :src="base + 'exp1.png'"
+              alt="Time, memory and accuracy of Skip Tuning and prior methods across four benchmark settings"
+              width="659" height="695" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <figcaption class="lead__cap">
+          <p class="lead__label">Fig. 04</p>
+          <div class="prose lead__text">
+            <experiment />
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="exp">
+      <div class="subhead">
+        <h3>Base-to-new</h3>
+        <p class="subhead__meta">11 datasets</p>
+      </div>
+
+      <figure class="fig">
+        <div class="fig__frame">
+          <img :src="base + 'exp2.png'"
+            alt="Base, new and harmonic-mean accuracy for Skip Tuning and prior methods on eleven datasets"
+            width="1257" height="814" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="fig__cap">
+          <span class="fig__label">Fig. 05</span>
+          <div class="fig__text"><experiment2 /></div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="exp">
+      <div class="subhead">
+        <h3>Few-shot</h3>
+        <p class="subhead__meta">1–16 shots</p>
+      </div>
+
+      <figure class="fig">
+        <div class="fig__frame">
+          <img :src="base + 'exp3.png'"
+            alt="Few-shot accuracy and cost of Skip Tuning and prior methods from one to sixteen shots"
+            width="1247" height="656" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="fig__cap">
+          <span class="fig__label">Fig. 06</span>
+          <div class="fig__text"><experiment3 /></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-
-.title {
-  margin-bottom: 20px;
+.exp.exp--lead {
+  margin-top: 0;
 }
 
-/* 图 1：与文字左右排版 */
-.caption-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    margin: 20px 0;
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.6rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: 1rem;
 }
 
-.caption-img {
-    width: 120%;
-    max-width: 460px;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.lead__fig {
+  margin: 0;
 }
 
-.caption-text {
-    margin: 0;
+.lead__cap {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-strong);
 }
 
-/* 后续图：全栏 + 下方配文字 */
-.figure-img {
-    width: 100%;
-    margin: 20px 0 0;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.lead__label {
+  margin: 0 0 0.55rem;
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
 
-.figure-text {
-    margin: 16px 0 20px;
+/* The main-results paragraph is the figure's caption: keep it at reading
+   size rather than shrinking it into the micro caption style. */
+.lead__text :deep(p) {
+  margin-bottom: 0;
 }
 
-@media (max-width: 992px) {
-  .caption-box {
-    flex-direction: column;
-    gap: 16px;
+@media (max-width: 900px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
   }
 
-  .caption-img {
-    width: 100%;
-    max-width: 100%;
+  .lead__fig {
+    max-width: 480px;
   }
 
-  .caption-text {
-    margin: 0;
+  .lead__cap {
+    max-width: 620px;
   }
 }
-
 </style>
