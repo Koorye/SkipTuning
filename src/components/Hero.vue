@@ -7,8 +7,8 @@
 import { PAPER_ACTIONS } from '../data/paper'
 
 const authors = [
-  { name: 'Shihan Wu', flag: '1*', href: 'https://Koorye.github.io/' },
-  { name: 'Ji Zhang', flag: '2*', href: 'https://github.com' },
+  { name: 'Shihan Wu', flag: '1', href: 'https://Koorye.github.io/' },
+  { name: 'Ji Zhang', flag: '2†', href: 'https://github.com' },
   { name: 'Pengpeng Zeng', flag: '1', href: 'https://github.com' },
   { name: 'Lianli Gao', flag: '1', href: 'https://github.com' },
   { name: 'Jingkuan Song', flag: '3', href: 'https://github.com' },
@@ -67,7 +67,7 @@ const stats = [
         </span>
       </p>
 
-      <p class="hero__notes">*Corresponding author</p>
+      <p class="hero__notes">†Corresponding author</p>
     </div>
 
     <div class="stats shell" aria-label="Key results">
