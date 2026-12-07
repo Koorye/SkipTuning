@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="experiments" class="sec">
     <SectionHead
-      index="05"
+      index="04"
       kicker="Experiments"
       title="What the numbers say"
       lede="Across four benchmark settings and eleven datasets, Skip Tuning is more accurate than prompt tuning and adapter-based methods — at a fraction of the time and memory."
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL
         </div>
 
         <figcaption class="lead__cap">
-          <p class="lead__label">Fig. 04</p>
+          <p class="lead__label">Fig. 03</p>
           <div class="prose lead__text">
             <experiment />
           </div>
@@ -52,7 +52,7 @@ const base = import.meta.env.BASE_URL
             width="1257" height="814" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">
-          <span class="fig__label">Fig. 05</span>
+          <span class="fig__label">Fig. 04</span>
           <div class="fig__text"><experiment2 /></div>
         </figcaption>
       </figure>
@@ -71,7 +71,7 @@ const base = import.meta.env.BASE_URL
             width="1247" height="656" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">
-          <span class="fig__label">Fig. 06</span>
+          <span class="fig__label">Fig. 05</span>
           <div class="fig__text"><experiment3 /></div>
         </figcaption>
       </figure>

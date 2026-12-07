@@ -4,6 +4,7 @@
  * the paper actions underneath. Skip Tuning has no overview film, so the
  * media slot is omitted entirely rather than left blank.
  */
+import HeroPoster from './HeroPoster.vue'
 import { PAPER_ACTIONS } from '../data/paper'
 
 const authors = [
@@ -69,6 +70,13 @@ const stats = [
 
       <p class="hero__notes">†Corresponding author</p>
     </div>
+
+    <HeroPoster
+      alt="Skip Tuning overview poster"
+      :width="2000"
+      :height="1125"
+      caption="The full argument, method and results on one CVPR 2025 sheet."
+    />
 
     <div class="stats shell" aria-label="Key results">
       <div v-for="stat in stats" :key="stat.label" class="stat">

@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="motivation" class="sec">
     <SectionHead
-      index="03"
+      index="02"
       kicker="Motivation"
       title="Freezing is not the efficiency win"
       lede="Prompt tuning cuts the parameter count, but barely dents the memory and time cost."
@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL
             width="661" height="539" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">
-          <span class="fig__label">Fig. 02</span>
+          <span class="fig__label">Fig. 01</span>
           <span class="fig__text">
             Prompt tuning learns 1/51200 of the parameters (a) but cuts memory by only 6.3% and time
             by 15.8%; the gradient signal stays concentrated in the deepest encoder layers (b) and in

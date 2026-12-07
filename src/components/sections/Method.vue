@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="method" class="sec">
     <SectionHead
-      index="04"
+      index="03"
       kicker="Method"
       title="Skip the layers, skip the classes"
       lede="Two structure-level shortcuts on the full-finetuning baseline — no extra context vectors, no adapter modules."
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL
           width="1283" height="379" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 03</span>
+        <span class="fig__label">Fig. 02</span>
         <span class="fig__text">
           Skip Tuning keeps the full-finetuning pipeline: LSkip caches features from the deeper
           layers, CSkip filters unimportant class tokens, and together they shorten and narrow the

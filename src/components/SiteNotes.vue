@@ -15,16 +15,6 @@ const props = defineProps({
 })
 
 const notes = {
-  poster: [
-    {
-      term: 'CVPR 2025',
-      gloss: 'The paper is accepted at CVPR 2025; the poster condenses the motivation, method and benchmark results.',
-    },
-    {
-      term: 'Poster',
-      gloss: 'A single sheet with the full argument, from the cost of freezing to the LSkip / CSkip design.',
-    },
-  ],
   abstract: [
     {
       term: 'Prompt tuning (PT)',
