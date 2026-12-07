@@ -56,6 +56,19 @@ const base = import.meta.env.BASE_URL
           <div class="fig__text"><experiment2 /></div>
         </figcaption>
       </figure>
+
+      <div class="prose exp__copy">
+        <p>
+          <strong>Average result.</strong> Skip Tuning reaches 85.04 base / 77.53 new / 81.11 H,
+          versus 84.26 / 76.10 / 79.97 for PromptSRC — +0.78 / +1.43 / +1.14. It does this at
+          239 s and 404 M instead of 1735 s and 2041 M, i.e. ×7.2 time and ×5.1 memory efficiency.
+        </p>
+        <p>
+          <strong>Where it helps.</strong> It has the best H on seven of the eleven datasets. The
+          largest gains are on DTD (+3.44) and EuroSAT (+5.16), where base-specific channels are
+          strongest; ImageNet, Flowers, Food101 and SUN397 remain close to the strongest baseline.
+        </p>
+      </div>
     </div>
 
     <div class="exp">
@@ -75,6 +88,19 @@ const base = import.meta.env.BASE_URL
           <div class="fig__text"><experiment3 /></div>
         </figcaption>
       </figure>
+
+      <div class="prose exp__copy">
+        <p>
+          <strong>Across shots.</strong> The same advantage holds at 1, 2, 4, 8 and 16 shots. The
+          gain is not tied to the 16-shot protocol used in the main tables, and no separate
+          hyperparameter tuning is needed per shot.
+        </p>
+        <p>
+          <strong>Cost.</strong> Every row uses the same training recipe and the same model at
+          inference: no extra context vectors, no adapter modules, and no change to the CLIP
+          architecture.
+        </p>
+      </div>
     </div>
   </section>
 </template>
@@ -88,7 +114,7 @@ const base = import.meta.env.BASE_URL
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(1.6rem, 4vw, 3rem);
-  align-items: center;
+  align-items: start;
   margin-top: 1rem;
 }
 
@@ -98,7 +124,7 @@ const base = import.meta.env.BASE_URL
 
 .lead__cap {
   margin: 0;
-  padding-top: 0.9rem;
+  padding-top: 0;
   border-top: 1px solid var(--line-strong);
 }
 
@@ -115,6 +141,18 @@ const base = import.meta.env.BASE_URL
 /* The main-results paragraph is the figure's caption: keep it at reading
    size rather than shrinking it into the micro caption style. */
 .lead__text :deep(p) {
+  margin-bottom: 0;
+}
+
+.exp__copy {
+  margin-top: 1.2rem;
+}
+
+.exp__copy p {
+  margin-bottom: 0.9em;
+}
+
+.exp__copy p:last-child {
   margin-bottom: 0;
 }
 

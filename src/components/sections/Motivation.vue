@@ -60,7 +60,8 @@ const base = import.meta.env.BASE_URL
 .split__text {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-self: start;
+  justify-content: flex-start;
 }
 
 .split__text :deep(p) {
@@ -69,11 +70,9 @@ const base = import.meta.env.BASE_URL
 
 .insight {
   margin-top: clamp(2rem, 4vw, 3rem);
-  padding: 1.1rem 1.4rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  background: var(--accent-tint);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 .insight :deep(p) {
